@@ -1,7 +1,6 @@
-The BtreeCollection implements the complete API of the SortedDictionary class:
+Documentation is in the form of a Microsoft Help 1 file contained in the .CHM file on the releases page.
 
-https://msdn.microsoft.com/en-us/library/f7fta44c(v=vs.110).aspx
+The provided classes emulate classes provided by Microsoft.
+Therefore, the Microsoft documentation for SortedDictionary and SortedSet is also relevant to the KaosCollections library:
 
-This documentation can be used as documentation for BtreeCollection - with the appropriate substitution of classes of course.  Additionally, BtreeCollection adds the SkipUntilKey and BetweenKeys methods to the API.  These methods provide an optimized way of accessing a range.  For example usage, see the `BtreeExample03.cs` program.
-
-
+https://msdn.microsoft.com/en-us/library/system.collections.generic(v=vs.110).aspx
