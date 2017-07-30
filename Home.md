@@ -1,16 +1,58 @@
 **Project description**
 
-This .NET library contains the generic BtreeDictionary class which is a functional equivalent to Microsoft's SortedDictionary class.  The BtreeDictionary has improved performance characteristics over SortedDictinary in several areas by using a B+ tree rather than SortedDictionary's binary tree implementation.
+The KaosCollections library contains classes that complement the System.Collections.Generic classes.
+The primary classes are:
 
-Using a B+ tree improves performance due to the clustering of data leading to fewer traversal operations and more hits on cache memory. Garbage collection activities should be reduced due to fewer allocations and the reuse of space. Sequential operations are particularly improved. Iteration over the entire collection will see times less than half that of SortedDictionary.
+* RankedDictionary - an improved version of SortedDictionary.
+* RankedSet - an improved version of SortedSet.
 
-**Implementation details**
+All provided classes closely emulate the API of the Microsoft's classes
+while extending capability and improving performance in many common scenarios.
+Both these classes add array-like support so that any element can be accessed by index
+or the index of an element may be determined from the element's key.
 
-The BCL SortedDictionary class is well tuned, compact, and very fast for relatively small amounts of data. However for large amounts of data such as millions of items, its tree height becomes quite large and it makes a very large number of allocations. This has an obvious impact on performance.
+The performance bump is due to the B+ tree variant used by KaosCollections.
+The structure used by SortedDictionary and SortedSet is a binary tree
+which greatly increases tree height and number of allocations compared to a B+ tree.
+Also in a B+ tree, data is grouped together in leaves which improves performance due to data locality.
 
-BtreeDictionary implements a B+ tree structure with only child and right sibling pointers. All nodes maintain 50% fill except the rightmost node of any level.
+#### API differences between System.Collections.Generic and Kaos.Collections
 
-BtreeDictionary implements a non-lazy delete algorithm. Typical B tree implementations use lazy deleting where nodes are not required to maintain 50% fill once any deletion has taken place. Lazy deletion is easy to program. While lazy deletes may be desired for disk-based B+ trees to reduce contention, it is not desirable for in-memory implementations as it degrades time and space complexities.
+The API of RankedDictionary and RankedSet closely adheres to Microsoft's related generic classes with a few exceptions:
 
-Like SortedDictionary, BtreeDictionary space is guaranteed to stay within O(_n_) for any number of insertions and deletions, where _n_ is the size of the collection. Worst case time is O(log _n_) for a search, insert, or delete operation for any number of insertions and deletions.
+* Both classes add the GetByIndex(index) method which returns the element at the supplied index.
+* Both classes add the IndexOf(key) method which returns the index of an element.
+* Both classes add the method GetBetween(lowerKey,upperKey) that returns an enumerator for elements beginning at the supplied value.
+* Both classes add the method GetFrom(lowerKey) that returns an enumerator for elements beginning at the supplied value.
+* RankedDictionary adds the method TryGetValueAndIndex(key, out value, out index) that
+extend IndexOf(key) by also retrieving the key's associated value and index in one call.
+* SortedSet method SortedSet<T>.GetViewBetween (which provides a virtual view to a range of a SortedSet) is not implemented. Use the <codeInline>GetBetween(lower,upper)</codeInline> enumerator instead.
+* Neither class implements the ISerializable interface. Serialization may be added a future version.
+
+#### Data structure
+
+The data structure used by RankedDictionary and RankedSet is a variant of an order statistic B+ tree.
+An order statistic tree brings two additional capabilities to a tree:
+* Select(i) — find the i'th smallest element in the tree (i.e. retrieve key by index).
+* Rank(x) – find the rank of item x in the tree (i.e. retrieve index by key).
+The names of the classes in the KaosCollections library are derived from this operation.
+
+RankedDictionary and RankedSet store all elements in leaves at the same depth.
+The leaf level is a sorted doubly linked list with head and tail pointers.
+The first key of every leaf (except the leftmost) is copied to one branch for subdividing.
+A tree with no elements is represented as an empty leaf.
+
+This structure differs from a typical B+ tree in these ways:
+
+*  While the root may contain as few as 2 children, other rightmost branches may contain as few as one child.
+This variation optimizes the structure for bulk loading of presorted data
+and improves seek performance for data near the end of the collection - both common operations.
+All other branches, besides the root, maintain at least 50% capacity usage following every add and remove operation.
+
+* The rightmost leaf may contain as few as one item.
+Again, this variation optimizes the structure for bulk loading of presorted data.
+All other leaves maintain at least 50% capacity usage following every add and remove operation.
+
+* Every branch tracks the total number of items (weight) in its descendent leaves.
+For example, the weight of the root is the total number of elements in all leaves.
 
