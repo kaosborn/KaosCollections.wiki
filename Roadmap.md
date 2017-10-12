@@ -1,6 +1,6 @@
 Short term:
 
-* Investigate adding RankedMap<K,V> class: Similar to Dictionary<K,V> but with repeating K allowed.
+* Investigate adding RankedMap<K,V> class: like RankedDictionary<K,V> but with repeating K allowed.
 
 * Add more example programs for documentation.
 
