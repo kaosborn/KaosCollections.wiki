@@ -1,6 +1,8 @@
 ### Short term:
 
-* Investigate adding RankedMap<K,V> class: like RankedDictionary<K,V> but with repeating K allowed.
+* Add RankedMap<K,V> class: like RankedDictionary<K,V> but with repeating K allowed.
+
+* Optimize RemoveWhere method.
 
 * Add more example programs for documentation.
 
