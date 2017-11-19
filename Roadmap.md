@@ -1,10 +1,14 @@
-### Short term:
+### Short term (vNext):
 
 * Add RankedMap<K,V> class: like RankedDictionary<K,V> but with repeating K allowed.
 
 * Optimize RemoveWhere method.
 
-* Add more example programs for documentation.
+* Enhance RankedDictionary.KeyCollection:
+   * Add Min, Max properties
+   * Add Last method
+
+* Add more examples for documentation.
 
 ### Medium term:
 
