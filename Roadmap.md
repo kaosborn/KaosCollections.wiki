@@ -2,11 +2,11 @@
 
 * Add RankedMap<K,V> class: like RankedDictionary<K,V> but with repeating K allowed.
 
-* Optimize RemoveWhere method.
+* Optimize RemoveWhere, RemoveWhereElement methods.
 
 * Enhance RankedDictionary.KeyCollection:
-   * Add Min, Max properties
-   * Add Last method
+   * Add Min, Max, Last methods
+   * Add Distinct, Reverse enumerators
 
 * Add more examples for documentation.
 
