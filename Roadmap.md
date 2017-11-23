@@ -1,4 +1,4 @@
-### Short term (vNext):
+### v4.0.0:
 
 * Add RankedMap<K,V> class: like RankedDictionary<K,V> but with repeating K allowed.
 
@@ -6,7 +6,11 @@
 
 * Enhance RankedDictionary.KeyCollection:
    * Add Min, Max, Last methods
-   * Add Distinct, Reverse enumerators
+   * Add Reverse enumerator
+
+* Enhance RankedDictionary.ValueCollection:
+   * Add First, Last methods
+   * Add Reverse enumerator
 
 * Add more examples for documentation.
 
