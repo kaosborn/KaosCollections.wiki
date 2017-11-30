@@ -4,13 +4,19 @@
 
 * Optimize RemoveWhere, RemoveWhereElement methods.
 
+* Enhance RankedDictionary:
+  * Add RemoveAll method
+
 * Enhance RankedDictionary.KeyCollection:
-   * Add Min, Max, Last methods
+   * Add Contains, First, Last methods
    * Add Reverse enumerator
 
 * Enhance RankedDictionary.ValueCollection:
    * Add First, Last methods
    * Add Reverse enumerator
+
+* Enhance RankedBag, RankedSet:
+  * Add First method
 
 * Add more examples for documentation.
 
