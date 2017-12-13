@@ -6,17 +6,26 @@
 
 * Enhance RankedDictionary:
   * Add RemoveAll method
+  * Add Replace methods
+  * Add TryGetGreaterThan, TryGetGreaterThanOrEqual, TryGetLessThan, TryGetLessThanOrEqual methods
 
 * Enhance RankedDictionary.KeyCollection:
-   * Add Contains, First, Last methods
-   * Add Reverse enumerator
+  * Add Contains, First, Last methods
+  * Add TryGetGreaterThan, TryGetGreaterThanOrEqual, TryGetLessThan, TryGetLessThanOrEqual methods
+  * Add Reverse enumerator
 
 * Enhance RankedDictionary.ValueCollection:
-   * Add First, Last methods
-   * Add Reverse enumerator
+  * Add First, Last methods
+  * Add Reverse enumerator
 
-* Enhance RankedBag, RankedSet:
+* Enhance RankedSet:
   * Add First method
+  * Add Replace methods
+  * Add TryGet, TryGetGreaterThan, TryGetGreaterThanOrEqual, TryGetLessThan, TryGetLessThanOrEqual methods
+
+* Enhance RankedBag:
+  * Add First method
+  * Add TryGetGreaterThan, TryGetGreaterThanOrEqual, TryGetLessThan, TryGetLessThanOrEqual methods
 
 * Add more examples for documentation.
 
