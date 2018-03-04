@@ -1,31 +1,8 @@
-### v4.0.0:
+### vNext:
 
-* Add RankedMap<K,V> class: like RankedDictionary<K,V> but with repeating K allowed.
+* Optimize Skip, SkipWhile.
 
-* Optimize RemoveWhere, RemoveWhereElement methods.
-
-* Enhance RankedDictionary:
-  * Add RemoveAll method
-  * Add Replace methods
-  * Add TryGetGreaterThan, TryGetGreaterThanOrEqual, TryGetLessThan, TryGetLessThanOrEqual methods
-
-* Enhance RankedDictionary.KeyCollection:
-  * Add Contains, First, Last methods
-  * Add TryGetGreaterThan, TryGetGreaterThanOrEqual, TryGetLessThan, TryGetLessThanOrEqual methods
-  * Add Reverse enumerator
-
-* Enhance RankedDictionary.ValueCollection:
-  * Add First, Last methods
-  * Add Reverse enumerator
-
-* Enhance RankedSet:
-  * Add First method
-  * Add Replace methods
-  * Add TryGet, TryGetGreaterThan, TryGetGreaterThanOrEqual, TryGetLessThan, TryGetLessThanOrEqual methods
-
-* Enhance RankedBag:
-  * Add First method
-  * Add TryGetGreaterThan, TryGetGreaterThanOrEqual, TryGetLessThan, TryGetLessThanOrEqual methods
+* Migrate Sandcastle to current version.
 
 * Add more examples for documentation.
 
